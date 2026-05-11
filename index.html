@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Paamsita ✨ Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Estilos Base y Animaciones */
+        :root {
+            --pink-accent: #ff4d94;
+            --discord: #5865F2;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fff0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        .main-card {
+            width: 90%;
+            max-width: 380px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 40px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(255, 77, 148, 0.15);
+            z-index: 10;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-img {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(255, 77, 148, 0.2);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        h1 { font-family: 'Fredoka', sans-serif; color: var(--pink-accent); font-size: 1.9rem; margin-bottom: 10px; }
+        
+        /* SECCIÓN DE JUEGOS ACTUALIZADA */
+        .games-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 25px;
+        }
+
+        .game-tag {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #ff7eb9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border: 1px solid rgba(255, 77, 148, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .game-tag i { font-size: 0.8rem; }
+
+        /* BOTONES */
+        .btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 62px;
+            margin-bottom: 15px;
+            border-radius: 22px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 0 25px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover { transform: scale(1.03); filter: brightness(1.05); }
+        .btn i { font-size: 1.5rem; margin-right: 15px; width: 30px; text-align: center; }
+
+        .btn-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+        
+        .btn-dc { 
+            background: var(--discord); 
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(88, 101, 242, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(88, 101, 242, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(88, 101, 242, 0); }
+        }
+
+        .footer { margin-top: 25px; font-size: 0.7rem; color: #ccacb9; letter-spacing: 3px; font-weight: 600; }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="particles"></canvas>
+
+    <div class="main-card">
+        <img src="foto.jpg" alt="Paamsita" class="profile-img">
+        <h1>Paamsita ✨</h1>
+        
+        <div class="games-container">
+            <span class="game-tag"><i class="fas fa-shield-alt"></i> R6 SIEGE</span>
+            <span class="game-tag"><i class="fas fa-crown"></i> CLASH ROYALE</span>
+            <span class="game-tag"><i class="fas fa-plus-circle"></i> Y DEMÁS...</span>
+        </div>
+
+        <a href="https://www.instagram.com/paamsita_/" class="btn btn-ig" target="_blank">
+            <i class="fab fa-instagram"></i> Instagram
+        </a>
+
+        <a href="https://discord.gg/5saxAbxbk" class="btn btn-dc" target="_blank">
+            <i class="fab fa-discord"></i> Mi Comunidad
+        </a>
+
+        <div class="footer">OFFICIAL LINKS 2026</div>
+    </div>
+
+    <script>
+        // Sistema de Partículas (Estrellas/Brillos)
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 182, 193, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 60; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+</html>
